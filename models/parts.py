@@ -1,0 +1,19 @@
+from sqlalchemy import ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column
+
+from enums import PartType
+from models.base import Base
+
+
+class Part(Base):
+    __tablename__ = "parts"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(nullable=False)
+    type: Mapped[PartType] = mapped_column(nullable=False)
+    boost_vitesse: Mapped[float] = mapped_column(nullable=False, default=0.0)
+    boost_maniabilite: Mapped[float] = mapped_column(nullable=False, default=0.0)
+    prix: Mapped[float] = mapped_column(nullable=False, default=0)
+    pod_id: Mapped[int] = mapped_column(
+        ForeignKey("pods.id"), nullable=True, default=None
+    )
