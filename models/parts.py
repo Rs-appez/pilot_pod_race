@@ -1,8 +1,13 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from enums import PartType
 from models.base import Base
+
+if TYPE_CHECKING:
+    from .pods import Pod
 
 
 class Part(Base):
@@ -17,3 +22,5 @@ class Part(Base):
     pod_id: Mapped[int] = mapped_column(
         ForeignKey("pods.id"), nullable=True, default=None
     )
+
+    pod: Mapped["Pod"] = relationship("Pod", lazy="joined", back_populates="parts")
