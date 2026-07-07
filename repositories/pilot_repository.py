@@ -1,7 +1,8 @@
 from fastapi import Depends
-from sqlalchemy import select, Sequence
+from sqlalchemy import Sequence, select
 from sqlalchemy.orm import Session
 
+from dto import PilotCreateDTO
 from models import Pilot
 from models.base import get_session
 
@@ -18,7 +19,8 @@ class PilotRepository:
         stmt = select(Pilot)
         return self._session.scalars(stmt).all()
 
-    def create_pilot(self, pilot: Pilot) -> Pilot:
+    def create_pilot(self, pilot_dto: PilotCreateDTO) -> Pilot:
+        pilot = Pilot(**pilot_dto.model_dump())
         self._session.add(pilot)
         self._session.commit()
         self._session.refresh(pilot)
