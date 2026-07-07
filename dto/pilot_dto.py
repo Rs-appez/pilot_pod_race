@@ -3,7 +3,15 @@ from pydantic import BaseModel
 from enums import PilotNiveau, PilotStatut
 
 
-class PilotDTO(BaseModel):
+class PilotCreateDTO(BaseModel):
+    nom: str
+    espece: str
+    credit: int
+    statut: PilotStatut
+    niveau: PilotNiveau
+
+
+class PilotResponseDTO(BaseModel):
     id: int
     nom: str
     espece: str
@@ -11,7 +19,6 @@ class PilotDTO(BaseModel):
     statut: PilotStatut
     niveau: PilotNiveau
 
-    model_config = {
-        "from_attributes": True,
-        "use_enum_values": True,
-    }
+    class Config:
+        from_attributes = True
+        use_enum_values = True

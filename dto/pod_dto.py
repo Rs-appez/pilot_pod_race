@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from dto import PilotDTO
+from dto import PilotResponseDTO
 
 
 class PodDTO(BaseModel):
@@ -9,7 +9,7 @@ class PodDTO(BaseModel):
     vitesse_base: float
     maniabilite_base: float
     blindage: float
-    pilot: PilotDTO | None = None
+    pilot: PilotResponseDTO | None = None
 
     model_config = {
         "from_attributes": True,
