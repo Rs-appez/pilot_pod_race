@@ -1,7 +1,8 @@
 from sqlalchemy import ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from enums import BetStatut
+from models import Pilot, Race
 
 from .base import Base
 
@@ -18,3 +19,6 @@ class Bet(Base):
     status: Mapped[BetStatut] = mapped_column(
         nullable=False, default=BetStatut.EN_ATTENTE
     )
+
+    race: Mapped[Race] = relationship("Race", lazy="selectin")
+    pilot: Mapped[Pilot] = relationship("Pilot", lazy="selectin")
