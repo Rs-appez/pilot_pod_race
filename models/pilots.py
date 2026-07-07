@@ -22,4 +22,4 @@ class Pilot(Base):
     )
     niveau: Mapped[PilotNiveau] = mapped_column(nullable=False)
 
-    pod: Mapped["Pod"] = relationship("Pod", uselist=False, back_populates="pilote")
+    pod: Mapped["Pod"] = relationship("Pod", uselist=False, back_populates="pilot")

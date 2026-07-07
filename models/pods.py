@@ -1,8 +1,12 @@
+from typing import TYPE_CHECKING
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from models.base import Base
 from models.pilots import Pilot
+
+if TYPE_CHECKING:
+    from .parts import Part
 
 
 class Pod(Base):
@@ -18,3 +22,4 @@ class Pod(Base):
     )
 
     pilot: Mapped[Pilot] = relationship("Pilot", back_populates="pod", uselist=False)
+    parts: Mapped[list["Part"]] = relationship("Part", back_populates="pod")
