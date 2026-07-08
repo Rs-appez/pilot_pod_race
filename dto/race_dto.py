@@ -3,7 +3,18 @@ from pydantic import BaseModel
 from enums import Dangerosite, RaceStatut
 
 
-class RaceDTO(BaseModel):
+class RaceCreateDTO(BaseModel):
+    name: str
+    dangerosite: Dangerosite
+    prix_inscription: float
+    cashprize: float
+
+    class Config:
+        from_attributes = True
+        use_enum_values = True
+
+
+class RaceResponseDTO(BaseModel):
     id: int
     name: str
     dangerosite: Dangerosite
@@ -11,7 +22,6 @@ class RaceDTO(BaseModel):
     cashprize: float
     statut: RaceStatut
 
-    model_config = {
-        "from_attributes": True,
-        "use_enum_values": True,
-    }
+    class Config:
+        from_attributes = True
+        use_enum_values = True

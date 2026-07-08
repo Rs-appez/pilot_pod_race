@@ -1,12 +1,12 @@
 from pydantic import BaseModel
 
-from dto import PilotResponseDTO, RaceDTO
+from dto import PilotResponseDTO, RaceResponseDTO
 from enums import BetStatut
 
 
 class BetDTO(BaseModel):
     id: int
-    race: RaceDTO
+    race: RaceResponseDTO
     pilot: PilotResponseDTO
     montant: float
     parieur: str
