@@ -10,7 +10,6 @@ class RaceCreateDTO(BaseModel):
     cashprize: float
 
     class Config:
-        from_attributes = True
         use_enum_values = True
 
 
