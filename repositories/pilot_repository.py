@@ -12,8 +12,7 @@ class PilotRepository:
         self._session = session
 
     def get_pilot_by_id(self, pilot_id: int) -> Pilot | None:
-        stmt = select(Pilot).where(Pilot.id == pilot_id)
-        return self._session.scalars(stmt).one_or_none()
+        return self._session.get(Pilot, pilot_id)
 
     def get_all_pilots(
         self, sort_field: str | None, sort_order: str
