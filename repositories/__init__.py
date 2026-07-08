@@ -1,5 +1,6 @@
 from .pilot_repository import PilotRepository
 from .pod_repository import PodRepository
+from .part_repository import PartRepository
 
 
-__all__ = ["PilotRepository", "PodRepository"]
+__all__ = ["PilotRepository", "PodRepository", "PartRepository"]
