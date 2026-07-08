@@ -1,8 +1,8 @@
-from queryParam import PilotQueryParam
-from models import Pod
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException
 
 from dto import PilotCreateDTO, PilotResponseDTO
+from models import Pod
+from queryParam import PilotQueryParam
 from repositories import PilotRepository, PodRepository
 
 pilot_router = APIRouter(prefix="/pilots", tags=["Pilots"])
