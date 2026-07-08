@@ -45,13 +45,14 @@ async def update_part(
     part = part_repository.get_part_by_id(part_id)
     if not part:
         raise HTTPException(status_code=404, detail="Part not found")
-    if not part.is_free:
-        raise HTTPException(status_code=400, detail="Part is already assigned to a pod")
-
     pod = pod_repository.get_pod_by_id(pod_id)
-    if not pod:
+    if pod is None:
         raise HTTPException(status_code=404, detail="Pod not found")
 
-    part.pod_id = pod_id
+    try:
+        pod.assign_part(part)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
     updated_part = part_repository.update_part(part)
     return updated_part

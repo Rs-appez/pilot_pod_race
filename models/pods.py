@@ -24,7 +24,9 @@ class Pod(Base):
         ForeignKey("pilots.id"), nullable=True, default=None
     )
 
-    pilot: Mapped[Pilot] = relationship("Pilot", back_populates="pod", uselist=False)
+    pilot: Mapped[Pilot | None] = relationship(
+        "Pilot", back_populates="pod", uselist=False
+    )
     parts: Mapped[list["Part"]] = relationship("Part", back_populates="pod")
 
     @classmethod
@@ -54,3 +56,18 @@ class Pod(Base):
         return self.maniabilite_base + sum(
             part.boost_maniabilite for part in self.parts
         )
+
+    def assign_part(self, part: "Part") -> None:
+        """
+        Assign a part to the pod.
+        """
+        if part.pod_id is not None:
+            raise ValueError("Part is already assigned to a pod.")
+        if len(self.parts) >= 3:
+            raise ValueError("Cannot assign more than 3 parts to a pod.")
+        if self.pilot is None:
+            raise ValueError("Cannot assign a part to a pod without a pilot.")
+
+        self.pilot.pay(part.prix)
+        part.pod_id = self.id
+        self.parts.append(part)
