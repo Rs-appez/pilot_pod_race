@@ -19,7 +19,7 @@ class Part(Base):
     boost_vitesse: Mapped[float] = mapped_column(nullable=False, default=0.0)
     boost_maniabilite: Mapped[float] = mapped_column(nullable=False, default=0.0)
     prix: Mapped[float] = mapped_column(nullable=False, default=0)
-    pod_id: Mapped[int] = mapped_column(
+    pod_id: Mapped[int | None] = mapped_column(
         ForeignKey("pods.id"), nullable=True, default=None
     )
 
