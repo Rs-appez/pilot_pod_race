@@ -15,8 +15,15 @@ class PilotRepository:
         stmt = select(Pilot).where(Pilot.id == pilot_id)
         return self._session.scalars(stmt).one_or_none()
 
-    def get_all_pilots(self) -> Sequence[Pilot]:
+    def get_all_pilots(
+        self, sort_field: str | None, sort_order: str
+    ) -> Sequence[Pilot]:
         stmt = select(Pilot)
+        if sort_field:
+            sort_column = getattr(Pilot, sort_field)
+            stmt = stmt.order_by(
+                sort_column.desc() if sort_order == "desc" else sort_column.asc()
+            )
         return self._session.scalars(stmt).all()
 
     def create_pilot(self, pilot_dto: PilotCreateDTO) -> Pilot:
