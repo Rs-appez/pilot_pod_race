@@ -19,8 +19,10 @@ class PodRepository:
         stmt = select(Pod)
         return self._session.scalars(stmt).all()
 
-    def create_pod(self, pod_dto: PodCreateDTO) -> Pod:
-        pod = Pod(**pod_dto.model_dump())
+    def create_pod(self, pod: PodCreateDTO | Pod) -> Pod:
+        if isinstance(pod, PodCreateDTO):
+            pod = Pod(**pod.model_dump())
+
         self._session.add(pod)
         self._session.commit()
         self._session.refresh(pod)
