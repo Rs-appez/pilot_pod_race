@@ -25,3 +25,12 @@ class Pilot(Base):
     )
 
     pod: Mapped["Pod"] = relationship("Pod", uselist=False, back_populates="pilot")
+
+    def pay(self, amount: float) -> None:
+        """
+        Deduct the specified amount from the pilot's credit.
+        Raises a ValueError if the amount is greater than the available credit.
+        """
+        if amount > self.credit:
+            raise ValueError("Insufficient credit")
+        self.credit -= amount
