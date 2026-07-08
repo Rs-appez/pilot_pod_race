@@ -24,3 +24,10 @@ class Part(Base):
     )
 
     pod: Mapped["Pod"] = relationship("Pod", lazy="joined", back_populates="parts")
+
+    @property
+    def is_free(self) -> bool:
+        """
+        Check if the part is free (not assigned to any pod).
+        """
+        return self.pod_id is None
