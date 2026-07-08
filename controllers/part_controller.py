@@ -1,7 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 
 from dto import PartCreateDTO, PartResponseDTO
-from repositories import PartRepository
+from repositories import PartRepository, PodRepository
 
 part_router = APIRouter(prefix="/parts", tags=["Parts"])
 
@@ -33,3 +33,25 @@ async def create_part(
 ):
     part = part_repository.create_part(part_dto)
     return part
+
+
+@part_router.patch("/{part_id}", response_model=PartResponseDTO)
+async def update_part(
+    part_id: int,
+    pod_id: int = Query(),
+    part_repository: PartRepository = Depends(),
+    pod_repository: PodRepository = Depends(),
+):
+    part = part_repository.get_part_by_id(part_id)
+    if not part:
+        raise HTTPException(status_code=404, detail="Part not found")
+    if not part.is_free:
+        raise HTTPException(status_code=400, detail="Part is already assigned to a pod")
+
+    pod = pod_repository.get_pod_by_id(pod_id)
+    if not pod:
+        raise HTTPException(status_code=404, detail="Pod not found")
+
+    part.pod_id = pod_id
+    updated_part = part_repository.update_part(part)
+    return updated_part
