@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from dto import PodDTO
+from dto import PodResponseDTO
 from enums import PartType
 
 
@@ -11,7 +11,7 @@ class PartDTO(BaseModel):
     boost_vitesse: float
     boost_maniabilite: float
     prix: float
-    pod: PodDTO | None = None
+    pod: PodResponseDTO | None = None
 
     model_config = {
         "from_attributes": True,
