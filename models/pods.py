@@ -1,4 +1,7 @@
+import uuid
+from random import randint
 from typing import TYPE_CHECKING
+
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -23,3 +26,15 @@ class Pod(Base):
 
     pilot: Mapped[Pilot] = relationship("Pilot", back_populates="pod", uselist=False)
     parts: Mapped[list["Part"]] = relationship("Part", back_populates="pod")
+
+    @classmethod
+    def generate(cls) -> "Pod":
+        """
+        Generate a new Pod instance with random values.
+        """
+        return cls(
+            name=f"Pod n° {uuid.uuid4().hex[:8]}",
+            vitesse_base=randint(1000, 2000) / 10.0,
+            maniabilite_base=randint(0, 100) / 10.0,
+            blindage=randint(0, 100) / 10.0,
+        )
