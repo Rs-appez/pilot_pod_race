@@ -5,7 +5,7 @@ from enums import PartType
 
 
 class PartCreateDTO(BaseModel):
-    nom: str
+    name: str
     type: PartType
     boost_vitesse: float
     boost_maniabilite: float
@@ -18,7 +18,7 @@ class PartCreateDTO(BaseModel):
 
 class PartResponseDTO(BaseModel):
     id: int
-    nom: str
+    name: str
     type: PartType
     boost_vitesse: float
     boost_maniabilite: float
