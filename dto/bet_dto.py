@@ -4,7 +4,18 @@ from dto import PilotResponseDTO, RaceResponseDTO
 from enums import BetStatut
 
 
-class BetDTO(BaseModel):
+class BetCreateDTO(BaseModel):
+    race_id: int
+    pilot_id: int
+    montant: float
+    parieur: str
+    somme_mise: int
+
+    class Config:
+        from_attributes = True
+
+
+class BetResponseDTO(BaseModel):
     id: int
     race: RaceResponseDTO
     pilot: PilotResponseDTO
@@ -14,7 +25,6 @@ class BetDTO(BaseModel):
     cote_verrouillee: float
     status: BetStatut
 
-    model_config = {
-        "from_attributes": True,
-        "use_enum_values": True,
-    }
+    class Config:
+        from_attributes = True
+        use_enum_values = True

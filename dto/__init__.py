@@ -2,11 +2,12 @@ from .pilot_dto import PilotResponseDTO, PilotCreateDTO
 from .race_dto import RaceResponseDTO, RaceCreateDTO
 from .pod_dto import PodResponseDTO, PodCreateDTO
 from .part_dto import PartResponseDTO, PartCreateDTO
-from .bet_dto import BetDTO
+from .bet_dto import BetResponseDTO, BetCreateDTO
 
 
 __all__ = [
-    "BetDTO",
+    "BetResponseDTO",
+    "BetCreateDTO",
     "PartResponseDTO",
     "PartCreateDTO",
     "RaceResponseDTO",
