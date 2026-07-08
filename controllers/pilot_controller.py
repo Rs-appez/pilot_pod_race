@@ -1,5 +1,6 @@
+from queryParam import PilotQueryParam
 from models import Pod
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 
 from dto import PilotCreateDTO, PilotResponseDTO
 from repositories import PilotRepository, PodRepository
@@ -9,9 +10,12 @@ pilot_router = APIRouter(prefix="/pilots", tags=["Pilots"])
 
 @pilot_router.get("/", response_model=list[PilotResponseDTO])
 async def get_pilots(
-    pilot_repository: PilotRepository = Depends(PilotRepository),
+    sort: PilotQueryParam = Depends(),
+    pilot_repository: PilotRepository = Depends(),
 ):
-    pilots = pilot_repository.get_all_pilots()
+    pilots = pilot_repository.get_all_pilots(
+        sort_field=sort.sort_field, sort_order=sort.sort_order
+    )
     return pilots
 
 
