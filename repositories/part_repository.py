@@ -30,3 +30,9 @@ class PartRepository:
         self._session.commit()
         self._session.refresh(part)
         return part
+
+    def update_part(self, part: Part) -> Part:
+        self._session.add(part)
+        self._session.commit()
+        self._session.refresh(part)
+        return part
