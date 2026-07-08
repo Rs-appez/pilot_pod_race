@@ -38,3 +38,19 @@ class Pod(Base):
             maniabilite_base=randint(0, 100) / 10.0,
             blindage=randint(0, 100) / 10.0,
         )
+
+    @property
+    def vitesse(self) -> float:
+        """
+        Calculate the current speed of the pod based on its base speed and parts.
+        """
+        return self.vitesse_base + sum(part.boost_vitesse for part in self.parts)
+
+    @property
+    def maniabilite(self) -> float:
+        """
+        Calculate the current maneuverability of the pod based on its base maneuverability and parts.
+        """
+        return self.maniabilite_base + sum(
+            part.boost_maniabilite for part in self.parts
+        )
