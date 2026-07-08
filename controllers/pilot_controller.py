@@ -1,7 +1,8 @@
+from models import Pod
 from fastapi import APIRouter, Depends, HTTPException
 
 from dto import PilotCreateDTO, PilotResponseDTO
-from repositories import PilotRepository
+from repositories import PilotRepository, PodRepository
 
 pilot_router = APIRouter(prefix="/pilots", tags=["Pilots"])
 
@@ -28,6 +29,11 @@ async def get_pilot(
 async def create_pilot(
     pilot_dto: PilotCreateDTO,
     pilot_repository: PilotRepository = Depends(PilotRepository),
+    pod_repository: PodRepository = Depends(PodRepository),
 ):
     pilot = pilot_repository.create_pilot(pilot_dto)
+    pod = Pod.generate()
+    pod.pilot_id = pilot.id
+    pod_repository.create_pod(pod)
+
     return pilot
