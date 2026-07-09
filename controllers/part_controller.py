@@ -1,6 +1,7 @@
+from broker import BrokerManager
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from dto import PartCreateDTO, PartResponseDTO
+from dto import PartCreateDTO, PartResponseDTO, PartPurchaseDTO
 from repositories import PartRepository, PodRepository
 
 part_router = APIRouter(prefix="/parts", tags=["Parts"])
@@ -55,4 +56,19 @@ async def update_part(
         raise HTTPException(status_code=400, detail=str(e))
 
     updated_part = part_repository.update_part(part)
+    try:
+        if not pod.pilot:
+            raise HTTPException(status_code=400, detail="Pod has no pilot assigned")
+        purchase_dto = PartPurchaseDTO(
+            pilot_name=pod.pilot.nom,
+            part_name=part.name,
+            price_paid=part.prix,
+            remaining_credits=pod.pilot.credit,
+        )
+        BrokerManager.publish_message("market.purchase", purchase_dto.model_dump())
+    except Exception as e:
+        raise HTTPException(
+            status_code=500, detail=f"Failed to publish message: {str(e)}"
+        )
+
     return updated_part
